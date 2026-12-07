@@ -50,8 +50,8 @@ boxplot_den <- ggplot(data_OP_sum_or, mapping = aes(x = as.factor(station_num), 
 # биомасса
 boxplot_mass <- ggplot(data_OP_sum_or, aes(x = as.factor(station_num), y = biomass_sum, fill = as.factor(location))) + geom_boxplot() + xlab("номер станции") + ylab("биомасса") + scale_fill_manual(name = "локация", labels = c("Вейга", "перед Глубоким", "за Глубоким"), values = locs_colors) + theme_minimal() + theme(legend.position = "top", legend.text = element_text(size = 19), legend.title = element_text(size = 20), axis.text = element_text(size = 20), axis.title = element_text(size = 20))
 
-ggsave("boxplot_den.png", plot = boxplot_den, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
-ggsave("boxplot_mass.png", plot = boxplot_mass, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
+# ggsave("boxplot_den.png", plot = boxplot_den, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
+# ggsave("boxplot_mass.png", plot = boxplot_mass, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
 
 #Графики по относительному обилию гидробий----
 
@@ -68,7 +68,7 @@ hydr_color <- c("Hydrobia ulvae" = "#008080", "Hydrobia ventrosa" = "#C71585")
 
 ratio_2 <- ggplot(data_OP_sum_H_or, aes(x = as.factor(station_num), y = den_all, fill = taxon_name)) + xlab("Номер станции") + geom_col(position = "stack") + facet_wrap (~ location2, scales = "free_x", labeller = as_labeller(c("glub" = "мыс Глубокий", "veiga" = "эстуарий Вейги"))) + scale_fill_manual(name = "вид", labels = c("E. ventrosa", "Per. ulvae"), values = hydr_color)+ theme_minimal() + ylab("Соотношение P. ulvae и E. ventrosa") + theme(legend.position = "top", strip.text = element_text(size = 20), legend.text = element_text(size = 20), legend.title = element_text(size = 20), axis.text = element_text(size = 15), axis.title = element_text(size = 18))
 
-ggsave("ratio_2.jpg", plot = ratio_2, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
+# ggsave("ratio_2.jpg", plot = ratio_2, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
 
 #средняя доля вентрозы на станциях с ошибкой
 data_OP_hydr <- data_OP %>% group_by(station_name, taxon_name) %>% summarise(biomass_sum = sum(B_sqm, na.rm = TRUE), density_sum = sum(N_sqm, na.rm = TRUE)) %>% filter(taxon_name == "Hydrobia ulvae"|taxon_name == "Hydrobia ventrosa")
@@ -131,7 +131,7 @@ OP_MDS$location <- factor(OP_MDS$location,
 
 nmds_density <- ggplot(OP_MDS, aes(x = MDS1, y = MDS2)) + geom_text(aes(label = station, vjust = +1.2), size = 3, color = "grey70")  + geom_point(aes(color = location)) + coord_fixed() + xlim(-2.3, 2.3) + scale_color_discrete(name = "Локация", labels = legend) + theme_minimal() + stat_ellipse(aes(color = location), level = 0.75)
 
-ggsave("nmds_density.png", plot = nmds_density)
+# ggsave("nmds_density.png", plot = nmds_density)
 
 # создаем датафрейм для многомерного анализа 
 # без "Hydrobia sp.", из биомассы взят квадратный корень
@@ -211,8 +211,10 @@ sp.fit.fin_g <- sp.fit.fin %>% filter(loc == "glub")
 # итоговый график с результатами nmds
 nmds_bm <- ggplot() + geom_point(data = nmds_bm_v, aes(x = MDS1, y = MDS2, color = location)) + coord_fixed() + xlim(-2.3, 2.3) + theme_minimal() + stat_ellipse(data = nmds_bm_v, aes(x = MDS1, y = MDS2, color = location), level = 0.83) + scale_color_manual(values = locs_colors) + geom_segment(data = sp.fit.fin_v, aes(x = 0, y = 0, xend = MDS1, yend = MDS2), color = "grey70", arrow = arrow(length = unit(.2, "cm"), angle = 20)) + geom_text_repel(data = sp.fit.fin_v, aes(x = MDS1, y = MDS2, label = species), size = 3, point.padding = unit(0.2, "lines"), box.padding = unit(0.3, "lines"), force = 0.6, nudge_x = -0.25, direction = "both", max.overlaps = Inf) + xlim(-2, 2) + ylim(-2, 1.5) + geom_point(data = nmds_bm_g, aes(x = MDS1, y = MDS2, color = location)) + coord_fixed() + xlim(-2.3, 2.3) + theme_minimal() + stat_ellipse(data = nmds_bm_g, aes(x = MDS1, y = MDS2, color = location), level = 0.83) + scale_color_manual(name = "локация", labels = c("Вейга", "перед Глубоким", "за Глубоким"), values = locs_colors) + geom_segment(data = sp.fit.fin_g, aes(x = 0, y = 0, xend = MDS1, yend = MDS2), color = "grey70", arrow = arrow(length = unit(.2, "cm"), angle = 20)) + geom_text_repel(data = sp.fit.fin_g, aes(x = MDS1, y = MDS2, label = species), size = 3, point.padding = unit(0.2, "lines"), box.padding = unit(0.3, "lines"), force = 0.6, nudge_x = 0.25, direction = "both", max.overlaps = Inf) + theme(legend.position = "top", legend.text = element_text(size = 13), legend.title = element_text(size = 12), axis.text = element_text(size = 13), axis.title = element_text(size = 13)) + xlim(-2, 2) + ylim(-2, 1.5)
 
-ggsave("nmds_bm_2.jpg", plot = nmds_bm, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
+# ggsave("nmds_bm_2.jpg", plot = nmds_bm, path = "C:\\Users\\user\\Documents\\лэмб\\Onega_benthos\\OnegaBenthos25")
 
+# Надо включить в анализ данные Махнович, пока что добавляю год к нашим данным, чтобы не перепутать.
 
+data_OP25 <- data_OP %>% add_column(Year = "2025")
 
 
